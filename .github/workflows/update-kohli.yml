@@ -1,0 +1,75 @@
+name: Update Kohli ODI Stats
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Runs scored by Virat Kohli (leave blank for automatic API sync)"
+        required: false
+        type: string
+      balls:
+        description: "Balls faced"
+        required: false
+        type: string
+      match:
+        description: "Match name (e.g. 2nd ODI vs Sri Lanka)"
+        required: false
+        type: string
+      venue:
+        description: "Match venue (e.g. Bengaluru)"
+        required: false
+        type: string
+      date:
+        description: "Match date (YYYY-MM-DD)"
+        required: false
+        type: string
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Kohli stats updater
+        env:
+          CRICKET_API_KEY: ${{ secrets.CRICKET_API_KEY }}
+          INPUT_RUNS: ${{ inputs.runs }}
+          INPUT_BALLS: ${{ inputs.balls }}
+          INPUT_MATCH: ${{ inputs.match }}
+          INPUT_VENUE: ${{ inputs.venue }}
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$INPUT_RUNS" ] && [ -n "$INPUT_MATCH" ]; then
+            node scripts/update-stats.js \
+              --manual \
+              --runs="$INPUT_RUNS" \
+              --balls="${INPUT_BALLS:-0}" \
+              --match="$INPUT_MATCH" \
+              --venue="${INPUT_VENUE:-TBD}" \
+              --date="${INPUT_DATE:-$(date -u +%F)}"
+          else
+            node scripts/update-stats.js
+          fi
+
+      - name: Commit and push updated stats
+        run: |
+          if [ -n "$(git status --porcelain data/kohli-stats.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/kohli-stats.json
+            git commit -m "chore: update Kohli ODI stats"
+            git push origin main
+          else
+            echo "No changes to data/kohli-stats.json"
+          fi

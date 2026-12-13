@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kohli 100 Centuries Predictor — Road to 100</title>
+  <meta name="description" content="Live Monte Carlo tracker predicting Virat Kohli's race to 100 international centuries by the 2027 Cricket World Cup." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='white'%3E100%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">VK18</span>
+        <div>
+          <h1>Kohli 100 Centuries Predictor</h1>
+          <p class="subtitle">Monte Carlo Forecast &bull; Road to WC 2027 Final (Nov 21, 2027)</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="meta-pill" id="wc-countdown-pill">WC 2027 Countdown: --d</span>
+        <span class="meta-pill meta-pill--live">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Updated <strong id="last-updated">--</strong>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Hero Progress Card -->
+    <section class="card hero-card" aria-labelledby="progress-heading">
+      <div class="hero-top">
+        <div>
+          <span class="eyebrow" id="progress-heading">International Centuries Progress</span>
+          <div class="hero-score-row">
+            <span class="hero-count" id="current-centuries">87</span>
+            <span class="hero-divider">/</span>
+            <span class="hero-target" id="target-centuries">100</span>
+            <span class="remaining-pill" id="remaining-badge">13 Remaining</span>
+          </div>
+        </div>
+        <div class="format-breakdown" aria-label="Centuries by format">
+          <div class="format-chip">
+            <span class="format-label">ODI</span>
+            <strong class="format-val" id="odi-centuries">56</strong>
+          </div>
+          <div class="format-chip">
+            <span class="format-label">Test</span>
+            <strong class="format-val" id="test-centuries">30</strong>
+          </div>
+          <div class="format-chip">
+            <span class="format-label">T20I</span>
+            <strong class="format-val" id="t20i-centuries">1</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87" id="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 87%;"></div>
+        </div>
+        <div class="progress-labels">
+          <span>0</span>
+          <span id="progress-pct-label">87.0% Complete</span>
+          <span>100 Milestone</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monte Carlo Simulator & Chart -->
+    <section class="card simulator-card" aria-labelledby="sim-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" id="sim-heading">10,000-Trial Monte Carlo Engine</span>
+          <h2>2027 World Cup Probability Model</h2>
+        </div>
+        <span class="sim-badge">10,000 Simulations / Update</span>
+      </div>
+
+      <div class="sim-layout">
+        <div class="sim-controls">
+          <div class="control-group">
+            <div class="control-header">
+              <label for="innings-slider">Remaining ODI Innings</label>
+              <span class="control-value" id="innings-value">30 innings</span>
+            </div>
+            <input type="range" id="innings-slider" min="10" max="50" step="1" value="30" />
+            <div class="range-bounds">
+              <span>10</span>
+              <span>30</span>
+              <span>50</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="rate-slider">Century Rate % per Innings</label>
+              <span class="control-value" id="rate-value">18%</span>
+            </div>
+            <input type="range" id="rate-slider" min="5" max="35" step="1" value="18" />
+            <div class="range-bounds">
+              <span>5%</span>
+              <span>20%</span>
+              <span>35%</span>
+            </div>
+          </div>
+
+          <div class="preset-group" role="group" aria-label="Century rate presets">
+            <button type="button" class="preset-btn active" data-rate="18">Career Pace ~18%</button>
+            <button type="button" class="preset-btn" data-rate="25">Peak Form 25%</button>
+            <button type="button" class="preset-btn" data-rate="12">Conservative 12%</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box kpi-box--highlight">
+              <span class="kpi-label">Prob. of 100+ by Nov 21, 2027</span>
+              <strong class="kpi-val" id="prob-100">--%</strong>
+              <span class="kpi-sub" id="prob-100-sub">-- of 10,000 trials</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Most Likely Final Tally</span>
+              <strong class="kpi-val" id="likely-tally">--</strong>
+              <span class="kpi-sub" id="likely-tally-sub">Mode outcome</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Required Conversion Rate</span>
+              <strong class="kpi-val" id="required-rate">--%</strong>
+              <span class="kpi-sub" id="required-rate-sub">Needed per innings</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-header">
+            <h3>Simulated Final Century Distribution</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="swatch swatch--below"></span>&lt; 100</span>
+              <span class="legend-item"><span class="swatch swatch--target"></span>100+ Achieved</span>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="distribution-chart" aria-label="Probability distribution of Kohli's final international centuries"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Match Tracker -->
+    <section class="card tracker-card" aria-labelledby="tracker-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" id="tracker-heading">Match Tracker</span>
+          <h2>Recent Innings &amp; Upcoming Fixtures</h2>
+        </div>
+      </div>
+
+      <div class="tracker-grid">
+        <div class="tracker-col">
+          <h3 class="tracker-col-title">Recent ODI Log</h3>
+          <ul class="match-list" id="recent-log-list"></ul>
+        </div>
+        <div class="tracker-col">
+          <h3 class="tracker-col-title">Upcoming ODI Schedule</h3>
+          <ul class="match-list" id="upcoming-matches-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fan Petition Card -->
+    <section class="card petition-card" aria-labelledby="petition-heading">
+      <div class="petition-header">
+        <div>
+          <span class="eyebrow" id="petition-heading">Fan Movement</span>
+          <h2>Sign the Fan Petition to BCCI</h2>
+          <p class="petition-desc">
+            Urge the BCCI and national selectors to back Virat Kohli in ODIs through the 2027 ICC Cricket World Cup until he achieves the historic 100 international centuries milestone.
+          </p>
+        </div>
+        <div class="supporter-badge" aria-live="polite">
+          <span class="supporter-count" id="supporter-count">14,872</span>
+          <span class="supporter-label">Fans Signed</span>
+        </div>
+      </div>
+
+      <form id="petition-form" class="petition-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="fan-name">Fan Name <span class="req">*</span></label>
+            <input type="text" id="fan-name" name="name" placeholder="e.g. Aarav Sharma" required maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="fan-city">City <span class="req">*</span></label>
+            <input type="text" id="fan-city" name="city" placeholder="e.g. Bengaluru" required maxlength="80" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fan-message">Message to Selectors <span class="optional">(optional)</span></label>
+          <textarea id="fan-message" name="message" rows="2" placeholder="Keep King Kohli in ODIs until 100 centuries!" maxlength="400"></textarea>
+        </div>
+
+        <div class="petition-actions">
+          <button type="submit" class="btn-primary" id="petition-submit-btn">Sign Petition</button>
+          <div class="share-actions">
+            <button type="button" class="btn-secondary" id="copy-link-btn">Copy Link</button>
+            <a class="btn-whatsapp" id="whatsapp-share-btn" href="#" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Kohli 100 Centuries Predictor &bull; Static analytics powered by browser Monte Carlo simulation &amp; automated match sync.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

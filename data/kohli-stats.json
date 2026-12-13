@@ -1,0 +1,75 @@
+{
+  "internationalCenturies": 87,
+  "odiCenturies": 56,
+  "testCenturies": 30,
+  "t20iCenturies": 1,
+  "targetCenturies": 100,
+  "defaultRemainingInnings": 30,
+  "defaultCenturyRatePct": 18,
+  "lastUpdated": "2026-12-13",
+  "processedMatches": [
+    "2026-12-13-ind-vs-sl-1st-odi"
+  ],
+  "recentLog": [
+    {
+      "date": "2026-12-13",
+      "match": "1st ODI vs Sri Lanka",
+      "venue": "Visakhapatnam",
+      "runs": 136,
+      "balls": 96,
+      "isCentury": true
+    }
+  ],
+  "upcomingMatches": [
+    {
+      "date": "2026-12-16",
+      "match": "2nd ODI vs Sri Lanka",
+      "venue": "Bengaluru"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "3rd ODI vs Sri Lanka",
+      "venue": "Ahmedabad"
+    },
+    {
+      "date": "2027-01-03",
+      "match": "1st ODI vs Zimbabwe",
+      "venue": "Kolkata"
+    },
+    {
+      "date": "2027-01-06",
+      "match": "2nd ODI vs Zimbabwe",
+      "venue": "Hyderabad"
+    },
+    {
+      "date": "2027-01-09",
+      "match": "3rd ODI vs Zimbabwe",
+      "venue": "Mumbai"
+    },
+    {
+      "date": "2027-10-07",
+      "match": "WC 2027 Group vs Australia",
+      "venue": "Cape Town"
+    },
+    {
+      "date": "2027-10-10",
+      "match": "WC 2027 Group vs Pakistan",
+      "venue": "Johannesburg"
+    },
+    {
+      "date": "2027-10-14",
+      "match": "WC 2027 Group vs Afghanistan",
+      "venue": "Centurion"
+    },
+    {
+      "date": "2027-10-17",
+      "match": "WC 2027 Group vs Qualifier A",
+      "venue": "Bloemfontein"
+    },
+    {
+      "date": "2027-10-24",
+      "match": "WC 2027 Group vs Zimbabwe",
+      "venue": "Victoria Falls"
+    }
+  ]
+}
